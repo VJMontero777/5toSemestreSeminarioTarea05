@@ -1,13 +1,115 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root{
+  --bg:#0b1220; --bg2:#0d1426;
+  --card:#0f172a; --surface:#121a2f;
+  --text:#e5e7eb; --muted:#9aa6bd;
+  --primary:#2563eb; --ok:#10b981; --danger:#ef4444;
+  --border:rgba(255,255,255,.09); --shadow:rgba(0,0,0,.45);
+  --radius:16px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; color:var(--text); background:
+  radial-gradient(1200px 600px at -10% -10%, #15223e 0%, transparent 60%),
+  radial-gradient(900px 500px at 110% -20%, #14213d 0%, transparent 60%),
+  var(--bg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.container{max-width:1200px;margin:0 auto;padding:24px}
+
+/* HEADER */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.brand{font-weight:900;letter-spacing:.2px;font-size:30px}
+
+/* NAV */
+.nav-list{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.pill{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--border);
+  background:linear-gradient(180deg,var(--surface),var(--card));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease}
+.pill:hover{transform:translateY(-1px); box-shadow:0 8px 20px var(--shadow)}
+.pill-active{background:var(--primary); color:#fff; border-color:transparent}
+.badge{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+.badge.hidden{opacity:.35}
+
+/* TITULOS / SECCIONES */
+.section-title{font-size:32px;margin:0 0 14px}
+
+/* CARD / GRID */
+.card{
+  background:linear-gradient(180deg,var(--card),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:0 12px 30px var(--shadow)
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.product img{border-radius:12px; background:#0c1222} /* sin altura forzada aquí */
+.product .meta{color:var(--muted);font-size:14px}
+
+/* BOTONES */
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid var(--border);cursor:pointer;
+  background:linear-gradient(180deg,var(--surface),var(--card)); color:var(--text)}
+.btn-ghost{background:transparent}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#111}
+.btn:hover{transform:translateY(-1px); box-shadow:0 8px 20px var(--shadow)}
+
+/* TABLAS */
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:14px;border-bottom:1px solid var(--border);text-align:left}
+.table thead th{color:#cbd5e1}
+.table tfoot td{font-weight:bold}
+
+/* FORM */
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text)}
+input::placeholder, textarea::placeholder{color:#8b98b3}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .row + .row{margin-top:12px}
+hr{border:none;border-top:1px solid var(--border);margin:16px 0}
+.empty{text-align:center;color:var(--muted);padding:24px}
+
+/* FOOTER */
+.site-footer{margin-top:40px;border-top:1px solid var(--border);
+  background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding:28px 24px}
+.footer-title{font-weight:800;margin:0 0 8px}
+.footer-bottom{border-top:1px solid var(--border);text-align:center;color:var(--muted);padding:14px}
+.link-list{list-style:none;margin:0;padding:0}
+.link-list li{margin:6px 0}
+
+/* UTILS */
+.mt-12{margin-top:12px}
+
+/* --- IMÁGENES DE PRODUCTO: mostrar COMPLETAS dentro de la tarjeta --- */
+.product-media{
+  position:relative;
+  background:#0c1222;           /* marco oscuro detrás */
+  border-radius:12px;
+  overflow:hidden;
+  height:230px;                 /* alto uniforme; ajústalo si quieres más grande */
+  display:flex;                 /* centrado perfecto */
+  align-items:center;
+  justify-content:center;
+  padding:8px;                  /* respiración alrededor de la foto */
+}
+.product-media img{
+  width:100%;
+  height:100%;
+  object-fit:contain;           /* CLAVE: imagen completa, sin recorte */
+  border-radius:10px;
+  transition:transform .25s ease, filter .25s ease;
+}
+.product:hover .product-media img{
+  transform:scale(1.02);
+  filter:brightness(1.03);
 }

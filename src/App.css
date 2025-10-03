@@ -1,38 +1,67 @@
-.App {
-  text-align: center;
+/* ===== QTY — control de cantidad (base) ====================== */
+.qty{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 8px;
+  background:linear-gradient(180deg,var(--surface,#121a2f),var(--card,#0f172a));
+  border:1px solid var(--border,rgba(255,255,255,.09));
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.qty-btn{
+  width:32px; height:32px;
+  display:grid; place-items:center;
+  border-radius:10px;
+  border:1px solid var(--border,rgba(255,255,255,.15));
+  background:linear-gradient(180deg,#0f172a,#0d1528);
+  color:var(--text,#e5e7eb);
+  font-weight:800; font-size:16px; line-height:1;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .2s ease;
+}
+.qty-btn:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(0,0,0,.45) }
+.qty-btn:active{ transform:translateY(0); box-shadow:none }
+.qty-btn:disabled{ opacity:.45; cursor:not-allowed }
+
+/* Input sin spinners, compacto */
+.qty-input{
+  width:64px; height:32px;
+  text-align:center;
+  font-weight:700; font-size:15px;
+  border-radius:10px;
+  border:1px solid var(--border,rgba(255,255,255,.12));
+  background:var(--surface,#121a2f);
+  color:var(--text,#e5e7eb);
+  outline:none;
+
+  /* evita spinners en todos los navegadores */
+  appearance: textfield;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+}
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button{ -webkit-appearance: none; margin:0 }
+
+/* ===== QTY — disposición VERTICAL: + arriba / − abajo ========= */
+/* usar junto con .qty: <div class="qty qty-vert"> ... */
+.qty-vert{
+  display:grid !important;
+  grid-template-columns: 34px 1fr;  /* col izq: botones, col der: input */
+  grid-template-rows: 34px 34px;    /* fila 1: +  | fila 2: − */
+  gap:8px;
+  align-items:center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Botones en la columna izquierda */
+.qty-inc{ grid-column:1; grid-row:1; }  /* + arriba */
+.qty-dec{ grid-column:1; grid-row:2; }  /* − abajo */
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* El input ocupa ambas filas a la derecha */
+.qty-vert .qty-input{
+  grid-column:2;
+  grid-row:1 / span 2;
+  width:100%;
+  min-width:72px;
 }
